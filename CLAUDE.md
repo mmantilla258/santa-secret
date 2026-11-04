@@ -57,8 +57,9 @@ confirmación antes de decisiones que no se puedan deshacer.
 ## Vista previa al compartir
 
 Etiquetas `og:*` en el `<head>` con `vista-previa.jpg` (1200×630, foto completa centrada con fondo desenfocado,
-debe pesar < 300 KB para WhatsApp). Si se cambia la foto, regenerar esa imagen. WhatsApp guarda la vista previa
-la primera vez que ve el enlace: conviene tenerla lista antes de compartirlo.
+debe pesar < 300 KB para WhatsApp). Si se cambia la foto, regenerar esa imagen y también `family-800.webp` y
+`family-1200.webp` (versiones livianas que usa la página; `family.jpeg` queda de respaldo). WhatsApp guarda la vista
+previa la primera vez que ve el enlace: conviene tenerla lista antes de compartirlo.
 
 ## EmailJS
 
@@ -99,8 +100,13 @@ Siempre manejar el error de `emailjs.send` y mostrarlo en pantalla; nunca mostra
      Estefania, Bart, Angelica. El nombre es el ID en Firestore: cambiarlo deja huérfanos sus datos.
    - El participante 1 (correo `mmantilla258@gmail.com`, el organizador) aparece como **Alejandro** (`ORGANIZADOR`).
 5. ✅ **Sorteo** (implementado; panel del organizador visible solo para `ORGANIZADOR`):
-   - Antes de `FECHA_SORTEO` es **modo prueba** (repetible, no escribe en Firebase). Desde esa hora es real y
-     escribe `config/sorteo = { realizado: true, fecha }` (las reglas solo lo permiten desde la fecha).
+   - Antes de `FECHA_SORTEO` es **modo prueba**: repetible, no escribe en Firebase, no exige los 8 correos y envía
+     **solo a alias del Gmail del organizador** (`correoDePrueba`), con `to_name` "PRUEBA - …". Nunca a la familia.
+   - Desde esa hora es real: escribe `config/sorteo = { realizado: true, fecha }` **antes de enviar** (las reglas solo
+     lo permiten desde la fecha). Si Firebase falla al leer o al marcar, se detiene sin enviar ningún correo.
+   - El panel muestra cuántos correos y deseos faltan (`cargarEstadoPanel`). Con correos fallidos, el botón del sorteo
+     se bloquea hasta "Reintentar", y cerrar la página pide confirmación.
+   - Con `config/sorteo.realizado`, la página dice "Revisa tu correo". Tras la fecha, el deseo queda de solo lectura.
    - Las asignaciones **no se guardan** en Firestore: solo viajan en los correos (8 envíos por sorteo).
    - `PAREJAS_EXCLUIDAS` (ambos sentidos): Alejandro no puede dar ni recibir de Luddy Laguado, Ismael Moncada,
      Miguel Angel ni Blanca.
