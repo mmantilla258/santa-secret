@@ -124,6 +124,9 @@ Siempre manejar el error de `emailjs.send` y mostrarlo en pantalla; nunca mostra
      deseos) y "🎅 Mi Santa" (no sé quién es). Mensajes en vivo (`onSnapshot`), globo de no leídos (`localStorage`).
    - **Acceso real con Firebase**: inicio de sesión **anónimo** (Authentication → Anónimo) + **código de chat** personal.
      `miembros/{uid}` = `{ nombre, codigo, creado }` solo se crea si el código corresponde al nombre.
+   - **Doble paso:** el chat usa siempre el nombre de la **sesión de la página** (PIN por correo); no tiene selector
+     propio. Sin sesión en la página, el chat queda bloqueado; si la sesión de chat del celular es de otra persona,
+     se cierra (`sincronizarChat`) y se pide el código de quien entró. El código de otro nombre lo rechaza Firebase.
    - Mensajes en `chats/{receptor}/mensajes` = `{ de: "santa" | "amigo", texto, fecha }`: el chat va a nombre de quien
      RECIBE y nunca guarda el nombre del Santa. Las reglas solo dejan leer/escribir al que regala y al que recibe.
    - La página descubre "a quién le regalo" probando qué chat ajeno deja leer Firebase (`descubrirAmigo`).

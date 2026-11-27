@@ -449,6 +449,7 @@
         .chat-form button { width: auto; margin: 0; padding: 12px 16px; }
         .chat-pie { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--suave); }
         .chat-pie .link { display: inline; margin: 0; padding: 2px; font-size: 12px; }
+        .chat-como { margin: 16px 0 4px; font-size: 15px; font-weight: 600; color: var(--oro-claro); }
         .codigo-chat { text-align: center; font-size: 22px; letter-spacing: 4px; text-transform: uppercase; }
 
         /* ---------- Formularios ---------- */
@@ -870,14 +871,19 @@
 
         <div id="chatLogin" class="chat-cuerpo">
             <p class="texto-suave" data-i18n="chatIntro">Habla con tu amigo secreto sin revelar quién eres, y con tu Santa sin saber quién es.</p>
-            <label class="etiqueta" for="chatNombre" data-i18n="quienEres">¿Quién eres?</label>
-            <select id="chatNombre">
-                <option value="" data-i18n="seleccionaNombre">Selecciona tu nombre</option>
-            </select>
-            <label class="etiqueta" for="chatCodigo" data-i18n="chatCodigo">Tu código de chat</label>
-            <input id="chatCodigo" class="codigo-chat" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" data-i18n-placeholder="chatCodigoPlaceholder">
-            <p class="nota" data-i18n="chatCodigoNota">Te lo envía el organizador por WhatsApp. Solo lo escribes una vez en este celular.</p>
-            <button id="btnChatEntrar" type="button" data-i18n="chatEntrar">Entrar al chat</button>
+            <!-- Con sesión iniciada en la página: pide el código de chat de ESA persona -->
+            <div id="chatConSesion" class="hidden">
+                <p id="chatComo" class="chat-como"></p>
+                <label class="etiqueta" for="chatCodigo" data-i18n="chatCodigo">Tu código de chat</label>
+                <input id="chatCodigo" class="codigo-chat" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" data-i18n-placeholder="chatCodigoPlaceholder">
+                <p class="nota" data-i18n="chatCodigoNota">Te lo envía el organizador por WhatsApp. Solo lo escribes una vez en este celular.</p>
+                <button id="btnChatEntrar" type="button" data-i18n="chatEntrar">Entrar al chat</button>
+            </div>
+            <!-- Sin sesión en la página, el chat no se puede usar -->
+            <div id="chatSinSesion" class="hidden">
+                <p class="chat-como" data-i18n="chatPrimeroSesion">Para usar el chat, primero inicia sesión en la página con tu nombre y el código que llega a tu correo.</p>
+                <button id="btnIrSesion" class="secundario" type="button" data-i18n="chatIrSesion">Iniciar sesión</button>
+            </div>
             <p id="msjChat" class="hidden"></p>
         </div>
 
@@ -1001,7 +1007,10 @@
                 chatCodigoNota: "Te lo envía el organizador por WhatsApp. Solo lo escribes una vez en este celular.",
                 chatEntrar: "Entrar al chat",
                 chatEntrando: "Entrando…",
-                chatErrCodigo: "Ese código no corresponde a ese nombre. Revísalo e intenta de nuevo.",
+                chatErrCodigo: "Ese código de chat no es el de {nombre}. Revísalo e intenta de nuevo.",
+                chatEntrarComo: "Entrarás como {nombre}",
+                chatPrimeroSesion: "Para usar el chat, primero inicia sesión en la página con tu nombre y el código que llega a tu correo.",
+                chatIrSesion: "Iniciar sesión",
                 chatErrEntrar: "No se pudo entrar al chat. {detalle}",
                 chatErrAnonimo: "El chat todavía no está activado. Avísale al organizador.",
                 chatBuscando: "Buscando tus chats…",
@@ -1142,7 +1151,10 @@
                 chatCodigoNota: "The organizer sends it to you on WhatsApp. You only type it once on this device.",
                 chatEntrar: "Enter the chat",
                 chatEntrando: "Signing in…",
-                chatErrCodigo: "That code doesn't match that name. Check it and try again.",
+                chatErrCodigo: "That chat code isn't {nombre}'s. Check it and try again.",
+                chatEntrarComo: "You'll enter as {nombre}",
+                chatPrimeroSesion: "To use the chat, first sign in on the page with your name and the code sent to your email.",
+                chatIrSesion: "Sign in",
                 chatErrEntrar: "We couldn't open the chat. {detalle}",
                 chatErrAnonimo: "The chat isn't switched on yet. Please let the organizer know.",
                 chatBuscando: "Looking for your chats…",
@@ -1283,7 +1295,10 @@
                 chatCodigoNota: "De organisator stuurt hem via WhatsApp. Je vult hem maar één keer in op dit apparaat.",
                 chatEntrar: "Naar de chat",
                 chatEntrando: "Bezig met inloggen…",
-                chatErrCodigo: "Die code hoort niet bij die naam. Controleer hem en probeer het opnieuw.",
+                chatErrCodigo: "Die chatcode is niet van {nombre}. Controleer hem en probeer het opnieuw.",
+                chatEntrarComo: "Je logt in als {nombre}",
+                chatPrimeroSesion: "Log eerst in op de pagina met je naam en de code uit je e-mail om de chat te gebruiken.",
+                chatIrSesion: "Inloggen",
                 chatErrEntrar: "De chat kon niet worden geopend. {detalle}",
                 chatErrAnonimo: "De chat is nog niet ingeschakeld. Laat het de organisator weten.",
                 chatBuscando: "Je chats worden gezocht…",
@@ -1397,6 +1412,7 @@
             actualizarWhatsApp();
             pintarProgreso();
             pintarChat();
+            if (chatIniciado && !chatYo) mostrarLoginChat();
             if (usuarioValidado) actualizarPlazoDeseo();
             if (!$("panelOrganizador").classList.contains("hidden")) mostrarPanelOrganizador();
         }
@@ -1677,6 +1693,7 @@
                 mostrarPanelOrganizador();
                 cargarEstadoPanel();
             }
+            sincronizarChat();
         }
 
         function cerrarSesion() {
@@ -1689,6 +1706,7 @@
             $("msjDeseo").className = "hidden";
             $("msjSorteo").className = "hidden";
             $("notaPlazo").innerText = t("notaPlazo");
+            sincronizarChat();
         }
 
         // 6. VALIDACIÓN DEL PIN Y EXPIRACIÓN
@@ -2373,6 +2391,7 @@
             if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatForm").requestSubmit(); }   // Shift+Enter = nueva línea
         });
         $("btnChatSalir").addEventListener("click", salirChat);
+        $("btnIrSesion").addEventListener("click", irAIniciarSesion);
         document.querySelectorAll(".tab-chat").forEach(tab => tab.addEventListener("click", () => cambiarSala(tab.dataset.sala)));
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panelChatAbierto()) cerrarChat(); });
         $("btnActualizarEstado").addEventListener("click", cargarEstadoPanel);
@@ -2484,6 +2503,7 @@
         let chatAmigo = "";         // a quién le regala chatYo (el único chat ajeno que Firebase le deja leer)
         let chatSala = "santa";     // pestaña abierta: "santa" = con mi amigo secreto, "amigo" = con mi Santa
         let chatIniciado = false;
+        let chatMiembro = "";       // a nombre de quién está la sesión de chat de este celular (según Firebase)
         const chatMensajes = { santa: [], amigo: [] };
         let chatDesuscribir = [];
 
@@ -2502,21 +2522,51 @@
         const noLeidos = (sala) => chatMensajes[sala].filter(m => !esMio(sala, m) && m.fecha > leerVisto(sala)).length;
 
         function iniciarChat() {
-            for (const nombre of PARTICIPANTES) $("chatNombre").add(new Option(nombre, nombre));
             // Al abrir la página: si este celular ya entró al chat antes, Firebase recuerda la sesión anónima
             onAuthStateChanged(auth, async (usuario) => {
                 if (chatIniciado) return;
-                chatIniciado = true;
-                if (!usuario) { mostrarLoginChat(); return; }
-                try {
-                    const miembro = await getDoc(doc(db, "miembros", usuario.uid));
-                    if (miembro.exists()) await entrarChat(miembro.data().nombre);
-                    else mostrarLoginChat();
-                } catch (error) {
-                    console.error("Error de Firestore (chat):", error);
-                    mostrarLoginChat();
+                if (usuario) {
+                    try {
+                        const miembro = await getDoc(doc(db, "miembros", usuario.uid));
+                        if (miembro.exists()) chatMiembro = miembro.data().nombre;
+                    } catch (error) {
+                        console.error("Error de Firestore (chat):", error);
+                    }
                 }
+                chatIniciado = true;
+                sincronizarChat();
             });
+        }
+
+        // El chat solo funciona para quien inició sesión en la página, y con SU código de chat:
+        // - sin sesión en la página → el chat queda bloqueado
+        // - la sesión de chat es de otra persona → se cierra y se pide el código de quien entró
+        async function sincronizarChat() {
+            if (!chatIniciado) return;
+            if (!usuarioValidado) {
+                detenerChat();
+                mostrarLoginChat();
+                return;
+            }
+            if (chatMiembro === usuarioValidado) {
+                if (chatYo !== usuarioValidado) await entrarChat(usuarioValidado);
+                return;
+            }
+            if (chatMiembro) {
+                detenerChat();
+                chatMiembro = "";
+                try { await signOut(auth); } catch (e) { console.error("Error al cerrar el chat anterior:", e); }
+            }
+            mostrarLoginChat();
+        }
+
+        function detenerChat() {
+            chatDesuscribir.forEach(fn => fn());
+            chatDesuscribir = [];
+            chatMensajes.santa = [];
+            chatMensajes.amigo = [];
+            chatYo = "";
+            chatAmigo = "";
         }
 
         function mostrarLoginChat() {
@@ -2524,8 +2574,17 @@
             chatAmigo = "";
             $("chatSala").classList.add("hidden");
             $("chatLogin").classList.remove("hidden");
-            if (usuarioValidado && !$("chatNombre").value) $("chatNombre").value = usuarioValidado;
+            $("chatConSesion").classList.toggle("hidden", !usuarioValidado);
+            $("chatSinSesion").classList.toggle("hidden", !!usuarioValidado);
+            if (usuarioValidado) $("chatComo").innerText = t("chatEntrarComo", { nombre: usuarioValidado });
             pintarChat();
+        }
+
+        // Desde el chat sin sesión: cerrar el panel y llevar a la tarjeta de inicio de sesión
+        function irAIniciarSesion() {
+            cerrarChat();
+            $("participanteSelect").scrollIntoView({ behavior: "smooth", block: "center" });
+            $("participanteSelect").focus();
         }
 
         // El código se puede escribir con o sin guion y en minúsculas: "abc123" → "ABC-123"
@@ -2535,10 +2594,10 @@
         }
 
         async function entrarConCodigo() {
-            const nombre = $("chatNombre").value;
+            const nombre = usuarioValidado;
             const codigo = normalizarCodigo($("chatCodigo").value);
-            if (!nombre) { mostrarEstado("selNombre", "error", "msjChat"); return; }
-            if (codigo.length !== 7) { mostrarEstado("chatErrCodigo", "error", "msjChat"); return; }
+            if (!nombre) { mostrarLoginChat(); return; }
+            if (codigo.length !== 7) { mostrarEstado("chatErrCodigo", "error", "msjChat", { nombre }); return; }
 
             const btn = $("btnChatEntrar");
             btn.disabled = true;
@@ -2547,13 +2606,14 @@
                 if (!auth.currentUser) await signInAnonymously(auth);
                 // Las reglas solo aceptan este documento si el código corresponde a ese nombre
                 await setDoc(doc(db, "miembros", auth.currentUser.uid), { nombre, codigo, creado: serverTimestamp() });
+                chatMiembro = nombre;
                 $("chatCodigo").value = "";
                 $("msjChat").className = "hidden";
                 await entrarChat(nombre);
             } catch (error) {
                 console.error("Error al entrar al chat:", error);
                 if (error && error.code === "permission-denied") {
-                    mostrarEstado("chatErrCodigo", "error", "msjChat");
+                    mostrarEstado("chatErrCodigo", "error", "msjChat", { nombre });
                 } else if (error && /auth\/(admin-restricted-operation|operation-not-allowed|configuration-not-found)/.test(error.code || "")) {
                     mostrarEstado("chatErrAnonimo", "error", "msjChat");
                 } else {
@@ -2705,7 +2765,7 @@
             document.body.classList.add("chat-abierto");
             if (chatYo) guardarVisto(chatSala);
             pintarChat();
-            (chatYo ? $("chatTexto") : $("chatNombre")).focus();
+            (chatYo ? $("chatTexto") : (usuarioValidado ? $("chatCodigo") : $("btnIrSesion"))).focus();
         }
 
         function cerrarChat() {
@@ -2755,10 +2815,8 @@
 
         async function salirChat() {
             if (!confirm(t("chatConfirmSalir"))) return;
-            chatDesuscribir.forEach(fn => fn());
-            chatDesuscribir = [];
-            chatMensajes.santa = [];
-            chatMensajes.amigo = [];
+            detenerChat();
+            chatMiembro = "";
             try { await signOut(auth); } catch (e) { console.error("Error al salir del chat:", e); }
             mostrarLoginChat();
         }
