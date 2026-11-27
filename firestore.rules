@@ -58,6 +58,76 @@ service cloud.firestore {
         && request.resource.data.creado == request.time;
     }
 
+    // ---------- CHAT SECRETO (hasta el 20 de diciembre de 2026, 11:59 p. m. de Colombia) ----------
+    // Cada persona entra con inicio de sesión ANÓNIMO de Firebase + su código de chat personal.
+    // Así Firebase sí sabe quién es cada uno (miembros/{uid}) y solo deja leer/escribir un chat
+    // al que regala y al que recibe. Los mensajes nunca llevan el nombre del Santa.
+    // ⚠️ La versión del repositorio tiene los códigos y parejas TAPADOS: la real está en privado/.
+
+    function codigosChat() {
+      return {
+          'Alejandro': 'CODIGO_PRIVADO',
+          'Bart': 'CODIGO_PRIVADO',
+          'Ismael Moncada': 'CODIGO_PRIVADO',
+          'Blanca': 'CODIGO_PRIVADO',
+          'Miguel Angel': 'CODIGO_PRIVADO',
+          'Angelica': 'CODIGO_PRIVADO',
+          'Luddy Laguado': 'CODIGO_PRIVADO',
+          'Estefania': 'CODIGO_PRIVADO'
+        };
+    }
+
+    // Quién le regala a quién
+    function amigoDe() {
+      return {
+          'Alejandro': 'PRIVADO',
+          'Bart': 'PRIVADO',
+          'Ismael Moncada': 'PRIVADO',
+          'Blanca': 'PRIVADO',
+          'Miguel Angel': 'PRIVADO',
+          'Angelica': 'PRIVADO',
+          'Luddy Laguado': 'PRIVADO',
+          'Estefania': 'PRIVADO'
+        };
+    }
+
+    function esMiembro() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/miembros/$(request.auth.uid));
+    }
+
+    function yo() {
+      return get(/databases/$(database)/documents/miembros/$(request.auth.uid)).data.nombre;
+    }
+
+    // miembros/{uid} = { nombre, codigo, creado } — se crea al entrar al chat con el código correcto
+    match /miembros/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, update, delete: if false;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nombre', 'codigo', 'creado'])
+        && request.resource.data.nombre in codigosChat().keys()
+        && request.resource.data.codigo == codigosChat()[request.resource.data.nombre]
+        && request.resource.data.creado == request.time;
+    }
+
+    // chats/{receptor}/mensajes/{id} = { de: 'santa' | 'amigo', texto, fecha }
+    // El chat se guarda a nombre de quien RECIBE el regalo; su Santa escribe como 'santa'.
+    match /chats/{receptor}/mensajes/{id} {
+      allow read: if esMiembro()
+        && (yo() == receptor || amigoDe()[yo()] == receptor);
+      allow create: if esMiembro()
+        && request.time < timestamp.value(1797829199000)
+        && request.resource.data.keys().hasOnly(['de', 'texto', 'fecha'])
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 1
+        && request.resource.data.texto.size() <= 500
+        && request.resource.data.fecha == request.time
+        && ((request.resource.data.de == 'amigo' && yo() == receptor)
+            || (request.resource.data.de == 'santa' && amigoDe()[yo()] == receptor));
+      allow update, delete: if false;
+    }
+
     // config/sorteo = { realizado: true, fecha } — lo escribe la página al hacer el sorteo REAL,
     // y solo se permite desde la fecha del sorteo (antes de eso, los sorteos son de prueba y no guardan nada)
     match /config/{docId} {

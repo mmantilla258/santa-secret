@@ -119,10 +119,18 @@ Siempre manejar el error de `emailjs.send` y mostrarlo en pantalla; nunca mostra
    - Solo el organizador puede ejecutarlo, una sola vez (o con confirmación explícita para repetir).
    - **El organizador no debe ver los resultados en pantalla:** el sorteo guarda las asignaciones y
      envía a cada participante su correo con la plantilla de sorteo, sin mostrar nada en la UI ni en `console.log`.
-6. Vista del participante tras iniciar sesión: a quién le regala, el deseo de esa persona,
-   presupuesto y fecha de entrega.
-7. Reglas de seguridad de Firestore: cada usuario lee y edita solo su propio deseo; lee solo su
-   propia asignación y el deseo de su amigo secreto; nadie lee el sorteo completo.
+6. ✅ **Chat secreto** (después del sorteo, hasta el **20 de diciembre de 2026, 11:59 p. m.**; luego solo lectura):
+   - Botón flotante 💬 abajo a la derecha → panel con dos pestañas: "🎁 Mi amigo secreto" (yo soy anónimo y veo sus
+     deseos) y "🎅 Mi Santa" (no sé quién es). Mensajes en vivo (`onSnapshot`), globo de no leídos (`localStorage`).
+   - **Acceso real con Firebase**: inicio de sesión **anónimo** (Authentication → Anónimo) + **código de chat** personal.
+     `miembros/{uid}` = `{ nombre, codigo, creado }` solo se crea si el código corresponde al nombre.
+   - Mensajes en `chats/{receptor}/mensajes` = `{ de: "santa" | "amigo", texto, fecha }`: el chat va a nombre de quien
+     RECIBE y nunca guarda el nombre del Santa. Las reglas solo dejan leer/escribir al que regala y al que recibe.
+   - La página descubre "a quién le regalo" probando qué chat ajeno deja leer Firebase (`descubrirAmigo`).
+   - **Los códigos y las parejas reales viven solo en `privado/`** (ignorado por Git): `privado/firestore.rules` es la
+     versión que se publica en Firebase y `privado/codigos-chat.txt` la lista para repartir por WhatsApp.
+     El `firestore.rules` del repositorio los tiene tapados (`CODIGO_PRIVADO` / `PRIVADO`). Nunca subir `privado/`.
+7. Ya no aplica la vista "a quién le regalo" aparte: el chat la cubre.
 
 ## Cómo trabajar en este proyecto
 

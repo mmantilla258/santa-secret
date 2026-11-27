@@ -81,13 +81,13 @@
         @keyframes nieve { to { transform: translateY(240px); } }
 
         /* ---------- Escena: guirnalda con luces + foto enmarcada colgando ---------- */
-        .escena { position: relative; z-index: 1; padding-bottom: 8px; text-align: center; }
+        .escena { position: relative; z-index: 1; padding-bottom: 8px; text-align: center; overflow-x: clip; }
 
         .guirnalda { position: relative; height: 64px; }
         /* Ramas de pino (dibujo SVG repetido a lo ancho) */
         .ramas {
             position: absolute;
-            inset: 0 -20px auto;
+            inset: 0 0 auto;
             height: 58px;
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'%3E%3Cpath stroke='%232d2115' stroke-width='3' fill='none' d='M-2 25Q60 37 120 25T242 25'/%3E%3Cpath stroke='%230d3524' stroke-width='2.6' stroke-linecap='round' d='M29 29L28 46M215 23L218 8M141 18L137 30M24 21L11 13M50 27L35 22M240 25L250 20M-0 25L10 20M129 20L138 14M171 17L174 1M133 29L136 16M126 30L124 16M193 21L182 33M126 27L118 15M116 21L103 14M171 27L158 22M161 17L149 6M96 24L88 31M157 22L159 9M48 34L49 18M134 29L123 21M195 18L187 7M232 31L218 21M-8 31L-22 21M156 27L161 41M99 27L112 31M131 29L128 40M149 25L138 21M75 32L65 20M225 23L226 40M-15 23L-14 40M210 21L225 29M188 26L194 14M36 35L40 47M18 33L14 43M114 29L116 43M112 28L122 37M81 32L74 44M8 29L18 37M248 29L258 37M181 14L175 24M127 28L127 40M203 18L206 2M92 24L102 15M187 18L188 4M107 27L106 12M203 16L190 11M98 33L84 43M84 24L83 35M172 20L169 34M135 25L144 19M105 21L119 15M45 33L44 18M15 34L24 27M255 34L264 27M99 35L87 22M14 23L21 36M254 23L261 36M138 29L144 16M157 22L144 16M143 20L136 34M207 23L195 18M196 12L189 23M79 34L71 43M100 29L111 26M13 35L22 42M253 35L262 42M30 27L26 17M139 20L143 35M159 24L170 34M224 26L229 10M-16 26L-11 10M55 23L53 11M76 38L72 51M156 28L156 15M125 28L138 34M58 24L69 36M217 20L204 24M66 37L71 23M132 23L124 14M151 15L137 7M200 23L193 31M89 33L104 43M4 21L-7 13M244 21L233 13M229 21L213 27M-11 21L-27 27M25 23L29 11M177 22L186 13M69 25L73 41M155 27L161 42M7 23L20 33M247 23L260 33M124 31L118 46M15 24L14 35M255 24L254 35M236 24L225 31M-4 24L-15 31M148 23L152 13M125 30L117 15M83 23L68 18M64 34L74 25M80 37L72 26M42 35L53 24M84 35L81 46M178 22L189 14M28 25L19 19M150 16L139 20M138 24L142 10'/%3E%3Cpath stroke='%2317583a' stroke-width='2.1' stroke-linecap='round' d='M81 33L70 38M156 13L158 22M134 19L140 6M193 25L193 34M53 25L44 18M187 24L187 14M166 20L176 23M233 31L243 41M-7 31L3 41M20 27L20 36M65 30L76 40M219 24L223 14M115 26L119 17M118 18L107 8M112 24L111 13M140 27L127 19M148 27L137 23M159 18L171 24M231 31L230 18M-9 31L-10 18M222 30L232 33M122 25L121 11M172 13L167 3M156 21L151 29M132 31L124 42M192 20L184 28M72 36L80 30M40 33L33 42M149 27L140 24M87 30L88 20M78 34L87 37M85 35L79 26M7 26L-3 33M247 26L237 33M104 33L114 41M119 23L117 10M110 24L119 15M106 34L102 48M51 26L42 16M149 15L157 9M228 31L240 35M-12 31L-0 35M219 27L225 17M114 25L121 15M33 34L31 23M146 23L134 17M232 17L233 31M-8 17L-7 31M71 24L83 20M93 31L90 19M130 18L134 27M22 29L30 40M17 29L28 22M74 30L80 18M96 29L89 23M60 26L69 34M142 21L153 25M8 26L20 34M248 26L260 34M75 35L66 41M209 15L208 2M141 23L142 36M193 18L183 21M63 36L62 26M40 37L50 47M132 16L119 11M124 31L112 36M233 17L243 22M-7 17L3 22M2 27L11 24M242 27L251 24M168 20L167 32M13 25L12 15M253 25L252 15M8 25L6 12M248 25L246 12M43 26L41 15M236 27L237 38M-4 27L-3 38M179 13L167 19M114 29L109 20M132 17L121 27M120 24L118 14M164 12L170 21M59 28L54 38M128 31L133 44M142 18L142 30M121 27L128 32M127 18L116 23M71 25L67 36M29 25L35 37M229 22L230 12M-11 22L-10 12M178 18L185 6M24 29L34 20M182 17L174 12M24 27L22 17M132 30L130 17M83 37L89 29M149 16L159 8M30 37L25 49M177 24L177 10M54 34L42 27M199 22L205 9M126 16L125 4M218 27L210 20M178 25L187 30M148 21L139 12M90 30L80 33M30 31L25 42M77 37L89 43M158 19L161 33M46 35L35 28M30 27L42 18M220 29L218 15M31 22L32 33M15 27L8 36M255 27L248 36M103 21L97 30M84 25L75 18M192 24L185 11M18 34L28 29M206 26L212 37'/%3E%3Cpath stroke='%232a7a52' stroke-width='1.5' stroke-linecap='round' d='M61 32L66 25M177 25L183 19M196 16L202 25M59 38L57 28M175 26L182 22M102 27L105 38M209 28L203 21M137 20L130 12M190 24L199 21M145 27L149 34M79 26L83 20M52 24L61 17M231 24L238 28M-9 24L-2 28M26 27L35 33M191 12L189 5M106 33L101 25M89 32L81 40M100 22L96 32M172 12L162 9M106 29L99 22M23 22L29 16M36 27L32 22M25 28L35 23M206 12L204 21M53 28L62 33M18 23L16 31M47 27L55 21M113 21L107 14M218 23L215 13M192 12L190 22M114 33L106 36M94 33L87 36M30 37L23 43M68 25L58 29M70 30L60 36M3 33L8 28M243 33L248 28M120 25L122 16M148 14L139 7M117 24L114 14M48 38L47 27M129 28L126 36M224 15L222 8M-16 15L-18 8M158 18L152 9M63 27L69 33M51 38L61 41M127 22L130 32M168 16L172 9M197 20L203 14M88 25L87 17M76 34L71 26M205 24L211 19M173 15L178 7M109 34L101 28M151 17L144 13M194 24L185 18M101 22L96 31M125 18L115 14M64 34L74 31M136 19L136 8M180 27L188 30M64 23L67 32M97 29L104 31M212 29L221 25M4 26L-1 32M244 26L239 32M12 31L10 23M252 31L250 23M53 29L60 32M236 24L231 34M-4 24L-9 34M232 22L239 26M-8 22L-1 26M57 24L65 26M58 24L50 29M1 17L9 24M241 17L249 24M231 30L232 19M-9 30L-8 19M43 32L33 37M33 29L33 39M186 25L188 36M189 21L195 26M204 13L197 17M15 21L15 31M255 21L255 31M30 30L39 36M236 31L232 22M-4 31L-8 22M75 31L79 23M232 29L240 25M-8 29L-0 25M201 14L193 10M47 31L54 28M215 28L206 30M54 39L43 36M124 19L131 21M175 22L182 18M37 34L45 39M227 26L234 24M-13 26L-6 24M14 35L20 31M254 35L260 31M29 23L20 28M56 35L63 40M87 33L81 43M113 33L107 27M8 26L16 22M248 26L256 22M42 25L35 23M10 21L18 13M250 21L258 13M166 18L158 22M30 26L33 16M8 21L1 19M248 21L241 19M175 27L185 31M173 27L168 21M155 15L148 11M151 14L154 7M208 23L198 26M78 26L80 33M151 13L156 18M85 24L88 31M128 18L123 28M237 21L235 32M-3 21L-5 32M238 23L235 31M-2 23L-5 31M32 23L27 30M52 36L51 28M190 26L190 17M69 23L73 30M93 32L97 39M182 18L174 24M38 35L31 30M176 18L178 8M221 22L227 28M12 25L21 22M252 25L261 22M109 28L116 25M53 26L54 35M203 19L211 17'/%3E%3Cg transform='translate(62 37) rotate(12)'%3E%3Cellipse rx='6.5' ry='10' fill='%236b4423'/%3E%3Cpath stroke='%233f2613' stroke-width='1' fill='none' d='M-6-4L6 2M-6 2L6 8M-5-8L6-3M-3 7L3-9M3 8L-2-9'/%3E%3C/g%3E%3Cg transform='translate(186 30) rotate(12)'%3E%3Cellipse rx='6.5' ry='10' fill='%236b4423'/%3E%3Cpath stroke='%233f2613' stroke-width='1' fill='none' d='M-6-4L6 2M-6 2L6 8M-5-8L6-3M-3 7L3-9M3 8L-2-9'/%3E%3C/g%3E%3Cg fill='%23c22332'%3E%3Ccircle cx='112' cy='34' r='3.4'/%3E%3Ccircle cx='118' cy='36' r='3'/%3E%3Ccircle cx='114' cy='39' r='2.8'/%3E%3C/g%3E%3Ccircle cx='111' cy='33' r='1' fill='%23ffb3b8'/%3E%3Cg fill='%23c22332'%3E%3Ccircle cx='226' cy='40' r='3.4'/%3E%3Ccircle cx='232' cy='42' r='3'/%3E%3Ccircle cx='228' cy='45' r='2.8'/%3E%3C/g%3E%3Ccircle cx='225' cy='39' r='1' fill='%23ffb3b8'/%3E%3Cg fill='%23c22332'%3E%3Ccircle cx='20' cy='37' r='3.4'/%3E%3Ccircle cx='26' cy='39' r='3'/%3E%3Ccircle cx='22' cy='42' r='2.8'/%3E%3C/g%3E%3Ccircle cx='19' cy='36' r='1' fill='%23ffb3b8'/%3E%3C/svg%3E") repeat-x;
             background-size: 218px 58px;
@@ -346,6 +346,110 @@
         }
         .punto.lleno { background: var(--oro); border-color: var(--oro-claro); box-shadow: 0 0 8px rgba(214, 178, 106, 0.6); }
         #txtProgreso { margin: 0; font-size: 13px; color: var(--suave); }
+
+        /* ---------- Chat secreto ---------- */
+        .contenedor { padding-bottom: 110px; }   /* espacio para que el botón 💬 no tape el final */
+        .chat-flotante {
+            position: fixed;
+            right: 16px; bottom: 16px;
+            z-index: 40;
+            width: 62px; height: 62px;
+            margin: 0; padding: 0;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            font-size: 27px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(240, 217, 162, 0.35);
+        }
+        .chat-badge {
+            display: inline-block;
+            min-width: 20px; height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--oro-claro);
+            color: #1c1710;
+            font-size: 12px; font-weight: 700; line-height: 20px;
+            text-align: center;
+        }
+        .chat-flotante .chat-badge { position: absolute; top: -3px; right: -3px; box-shadow: 0 0 0 2px var(--fondo); }
+        .chat-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            background: #0a1d15;
+            animation: subir 0.25s ease-out;
+        }
+        @keyframes subir { from { transform: translateY(30px); opacity: 0; } }
+        @media (max-width: 767px) { body.chat-abierto { overflow: hidden; } }
+        @media (min-width: 768px) {
+            .chat-panel {
+                inset: auto 20px 92px auto;
+                width: 390px;
+                height: min(640px, calc(100dvh - 120px));
+                border: 1px solid var(--borde);
+                border-radius: 16px;
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+                overflow: hidden;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) { .chat-panel { animation: none; } }
+        .chat-cabecera {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 10px 10px 18px;
+            border-bottom: 1px solid var(--borde-suave);
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .chat-cabecera h2 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 600; }
+        .chat-cuerpo { padding: 16px 18px; overflow-y: auto; }
+        .chat-sala { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 14px 12px; }
+        .chat-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .tab-chat {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            margin: 0;
+            padding: 10px 6px;
+            font-size: 14px; font-weight: 600;
+            color: var(--suave);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--borde-suave);
+            box-shadow: none;
+        }
+        .tab-chat[aria-selected="true"] { color: var(--texto); border-color: var(--oro); background: rgba(214, 178, 106, 0.14); }
+        .tab-chat:hover:not(:disabled) { transform: none; filter: none; background: rgba(214, 178, 106, 0.1); }
+        .chat-info { margin: 10px 2px 6px; font-size: 13.5px; color: var(--suave); }
+        .chat-deseos { margin: 0 2px 6px; font-size: 13px; }
+        .chat-deseos summary { cursor: pointer; color: var(--oro-claro); font-weight: 600; }
+        .chat-deseos ul { margin: 6px 0 0; padding-left: 18px; }
+        .chat-deseos a { color: var(--oro-claro); text-decoration: none; }
+        .chat-mensajes { flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 2px; }
+        .chat-vacio { margin: auto; text-align: center; font-size: 14px; color: var(--suave); }
+        .burbuja {
+            max-width: 82%;
+            padding: 8px 12px 6px;
+            border-radius: 14px;
+            font-size: 15px; line-height: 1.4;
+        }
+        .burbuja p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .burbuja small { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; opacity: 0.8; }
+        .burbuja time { display: block; margin-top: 3px; font-size: 10.5px; text-align: right; opacity: 0.65; }
+        .burbuja.mia {
+            align-self: flex-end;
+            color: #fff8ec;
+            background: linear-gradient(180deg, #c92a37, var(--rojo-oscuro));
+            border-bottom-right-radius: 4px;
+        }
+        .burbuja.otra {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--borde-suave);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-form { display: flex; align-items: flex-end; gap: 8px; margin-top: 8px; }
+        .chat-form textarea { flex: 1; min-height: 46px; max-height: 120px; resize: none; padding: 12px; }
+        .chat-form button { width: auto; margin: 0; padding: 12px 16px; }
+        .chat-pie { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--suave); }
+        .chat-pie .link { display: inline; margin: 0; padding: 2px; font-size: 12px; }
+        .codigo-chat { text-align: center; font-size: 22px; letter-spacing: 4px; text-transform: uppercase; }
 
         /* ---------- Formularios ---------- */
         .etiqueta { display: block; margin: 16px 0 6px; font-size: 13px; font-weight: 500; color: var(--suave); }
@@ -753,11 +857,59 @@
         <p class="pie" data-i18n="pie">Hecho con cariño para la familia</p>
     </main>
 
+    <!-- Chat secreto: botón flotante + panel que sube desde abajo (en celular ocupa toda la pantalla) -->
+    <button id="btnChat" class="chat-flotante" type="button" aria-haspopup="dialog" aria-label="Abrir el chat secreto" data-i18n-aria="chatAbrir">
+        <span aria-hidden="true">💬</span>
+        <span id="chatBadge" class="chat-badge hidden"></span>
+    </button>
+    <section id="panelChat" class="chat-panel hidden" role="dialog" aria-modal="true" aria-labelledby="chatTitulo">
+        <header class="chat-cabecera">
+            <h2 id="chatTitulo" data-i18n="chatTitulo">💬 Chat secreto</h2>
+            <button id="btnChatCerrar" class="icono" type="button" aria-label="Cerrar el chat" data-i18n-aria="chatCerrar">✕</button>
+        </header>
+
+        <div id="chatLogin" class="chat-cuerpo">
+            <p class="texto-suave" data-i18n="chatIntro">Habla con tu amigo secreto sin revelar quién eres, y con tu Santa sin saber quién es.</p>
+            <label class="etiqueta" for="chatNombre" data-i18n="quienEres">¿Quién eres?</label>
+            <select id="chatNombre">
+                <option value="" data-i18n="seleccionaNombre">Selecciona tu nombre</option>
+            </select>
+            <label class="etiqueta" for="chatCodigo" data-i18n="chatCodigo">Tu código de chat</label>
+            <input id="chatCodigo" class="codigo-chat" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" data-i18n-placeholder="chatCodigoPlaceholder">
+            <p class="nota" data-i18n="chatCodigoNota">Te lo envía el organizador por WhatsApp. Solo lo escribes una vez en este celular.</p>
+            <button id="btnChatEntrar" type="button" data-i18n="chatEntrar">Entrar al chat</button>
+            <p id="msjChat" class="hidden"></p>
+        </div>
+
+        <div id="chatSala" class="chat-sala hidden">
+            <div class="chat-pestanas" role="tablist">
+                <button class="tab-chat" type="button" role="tab" data-sala="santa"><span data-i18n="chatPestanaSanta">🎁 Mi amigo secreto</span><span class="chat-badge hidden"></span></button>
+                <button class="tab-chat" type="button" role="tab" data-sala="amigo"><span data-i18n="chatPestanaAmigo">🎅 Mi Santa</span><span class="chat-badge hidden"></span></button>
+            </div>
+            <p id="chatInfo" class="chat-info"></p>
+            <details id="chatDeseos" class="chat-deseos hidden">
+                <summary data-i18n="chatVerDeseos">Ver sus deseos</summary>
+                <ul id="chatDeseosLista"></ul>
+            </details>
+            <p id="msjChatSala" class="hidden"></p>
+            <div id="chatMensajes" class="chat-mensajes" aria-live="polite"></div>
+            <form id="chatForm" class="chat-form">
+                <textarea id="chatTexto" rows="1" maxlength="500" placeholder="Escribe un mensaje…" data-i18n-placeholder="chatPlaceholder"></textarea>
+                <button id="btnChatEnviar" type="submit" data-i18n="chatEnviar">Enviar</button>
+            </form>
+            <p id="chatNotaPlazo" class="nota"></p>
+            <p class="chat-pie"><span id="chatQuien"></span> · <button id="btnChatSalir" class="link" type="button" data-i18n="chatSalir">Salir del chat</button></p>
+        </div>
+    </section>
+
+
     <script type="module">
         // 0. FIREBASE (console.firebase.google.com > Configuración del proyecto > Tus apps)
         //    firebaseConfig es público por diseño; la protección real son las reglas de Firestore (firestore.rules).
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, orderBy, limit, onSnapshot, addDoc, getDocs }
+            from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAAEBZRIAvdd4mBNGgi8MJxJN_UpoRYnl8",
@@ -768,7 +920,9 @@
             appId: "1:875606735261:web:61be52fb93701f258f9774"
         };
 
-        const db = getFirestore(initializeApp(firebaseConfig));
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);   // solo para el chat: inicio de sesión anónimo + código de chat
 
         // 0b. IDIOMAS DE LA PÁGINA (español, inglés y neerlandés)
         //     Los textos fijos del HTML llevan data-i18n="clave" y se traducen con este diccionario.
@@ -838,6 +992,38 @@
                 pie: "Hecho con cariño para la familia",
                 recordadoNota: "Te recordaremos en este celular durante 7 días.",
                 cerrarSesion: "Cerrar sesión",
+                chatAbrir: "Abrir el chat secreto",
+                chatTitulo: "💬 Chat secreto",
+                chatCerrar: "Cerrar el chat",
+                chatIntro: "Habla con tu amigo secreto sin revelar quién eres, y con tu Santa sin saber quién es.",
+                chatCodigo: "Tu código de chat",
+                chatCodigoPlaceholder: "ABC-123",
+                chatCodigoNota: "Te lo envía el organizador por WhatsApp. Solo lo escribes una vez en este celular.",
+                chatEntrar: "Entrar al chat",
+                chatEntrando: "Entrando…",
+                chatErrCodigo: "Ese código no corresponde a ese nombre. Revísalo e intenta de nuevo.",
+                chatErrEntrar: "No se pudo entrar al chat. {detalle}",
+                chatErrAnonimo: "El chat todavía no está activado. Avísale al organizador.",
+                chatBuscando: "Buscando tus chats…",
+                chatSinAmigo: "No se encontró a tu amigo secreto. Avísale al organizador.",
+                chatPestanaSanta: "🎁 Mi amigo secreto",
+                chatPestanaAmigo: "🎅 Mi Santa",
+                chatLeRegalas: "Le regalas a {amigo}. Tú eres anónimo 🤫",
+                chatTuSanta: "Tu Santa secreto es un misterio 🤫. Pregúntale lo que quieras.",
+                chatVerDeseos: "Ver sus deseos",
+                chatSinDeseos: "No escribió deseos.",
+                chatVacio: "Aún no hay mensajes. ¡Escribe el primero!",
+                chatPlaceholder: "Escribe un mensaje…",
+                chatEnviar: "Enviar",
+                chatErrEnviar: "No se pudo enviar el mensaje. {detalle}",
+                chatErrCargar: "No se pudieron cargar los mensajes. {detalle}",
+                chatCerrado: "🔒 El chat cerró el 20 de diciembre. Ya solo puedes leerlo.",
+                chatAbiertoHasta: "Abierto hasta el 20 de diciembre, 11:59 p. m.",
+                chatTu: "Tú",
+                chatTuSantaEtiqueta: "🎅 Tu Santa",
+                chatEntrasteComo: "Entraste como {nombre}",
+                chatSalir: "Salir del chat",
+                chatConfirmSalir: "Para volver a entrar en este celular necesitarás tu código de chat. ¿Salir del chat?",
                 btnSorteoPrueba: "🧪 Hacer sorteo de prueba",
                 estadoCorreosOk: "✅ Correos registrados: {n} de {total}",
                 estadoCorreosFaltan: "⚠️ Correos registrados: {n} de {total}. Faltan: {nombres}",
@@ -947,6 +1133,38 @@
                 pie: "Made with love for the family",
                 recordadoNota: "We'll remember you on this device for 7 days.",
                 cerrarSesion: "Sign out",
+                chatAbrir: "Open the secret chat",
+                chatTitulo: "💬 Secret chat",
+                chatCerrar: "Close the chat",
+                chatIntro: "Talk to your Secret Santa match without revealing who you are, and to your Santa without knowing who they are.",
+                chatCodigo: "Your chat code",
+                chatCodigoPlaceholder: "ABC-123",
+                chatCodigoNota: "The organizer sends it to you on WhatsApp. You only type it once on this device.",
+                chatEntrar: "Enter the chat",
+                chatEntrando: "Signing in…",
+                chatErrCodigo: "That code doesn't match that name. Check it and try again.",
+                chatErrEntrar: "We couldn't open the chat. {detalle}",
+                chatErrAnonimo: "The chat isn't switched on yet. Please let the organizer know.",
+                chatBuscando: "Looking for your chats…",
+                chatSinAmigo: "We couldn't find your Secret Santa match. Please let the organizer know.",
+                chatPestanaSanta: "🎁 My match",
+                chatPestanaAmigo: "🎅 My Santa",
+                chatLeRegalas: "You're giving a gift to {amigo}. You stay anonymous 🤫",
+                chatTuSanta: "Your Secret Santa is a mystery 🤫. Ask them anything.",
+                chatVerDeseos: "See their wishes",
+                chatSinDeseos: "No wishes written.",
+                chatVacio: "No messages yet. Write the first one!",
+                chatPlaceholder: "Write a message…",
+                chatEnviar: "Send",
+                chatErrEnviar: "The message couldn't be sent. {detalle}",
+                chatErrCargar: "The messages couldn't be loaded. {detalle}",
+                chatCerrado: "🔒 The chat closed on December 20. You can still read it.",
+                chatAbiertoHasta: "Open until December 20, 11:59 p.m.",
+                chatTu: "You",
+                chatTuSantaEtiqueta: "🎅 Your Santa",
+                chatEntrasteComo: "Signed in as {nombre}",
+                chatSalir: "Leave the chat",
+                chatConfirmSalir: "To come back on this device you'll need your chat code. Leave the chat?",
                 btnSorteoPrueba: "🧪 Run a test draw",
                 estadoCorreosOk: "✅ Emails registered: {n} of {total}",
                 estadoCorreosFaltan: "⚠️ Emails registered: {n} of {total}. Missing: {nombres}",
@@ -1056,6 +1274,38 @@
                 pie: "Met liefde gemaakt voor de familie",
                 recordadoNota: "We onthouden je 7 dagen op dit apparaat.",
                 cerrarSesion: "Uitloggen",
+                chatAbrir: "Geheime chat openen",
+                chatTitulo: "💬 Geheime chat",
+                chatCerrar: "Chat sluiten",
+                chatIntro: "Praat met degene voor wie je een cadeau koopt zonder te verraden wie je bent, en met jouw Santa zonder te weten wie het is.",
+                chatCodigo: "Jouw chatcode",
+                chatCodigoPlaceholder: "ABC-123",
+                chatCodigoNota: "De organisator stuurt hem via WhatsApp. Je vult hem maar één keer in op dit apparaat.",
+                chatEntrar: "Naar de chat",
+                chatEntrando: "Bezig met inloggen…",
+                chatErrCodigo: "Die code hoort niet bij die naam. Controleer hem en probeer het opnieuw.",
+                chatErrEntrar: "De chat kon niet worden geopend. {detalle}",
+                chatErrAnonimo: "De chat is nog niet ingeschakeld. Laat het de organisator weten.",
+                chatBuscando: "Je chats worden gezocht…",
+                chatSinAmigo: "We konden niet vinden voor wie je een cadeau koopt. Laat het de organisator weten.",
+                chatPestanaSanta: "🎁 Mijn lootje",
+                chatPestanaAmigo: "🎅 Mijn Santa",
+                chatLeRegalas: "Jij koopt een cadeau voor {amigo}. Je blijft anoniem 🤫",
+                chatTuSanta: "Jouw Secret Santa is een geheim 🤫. Vraag maar wat je wilt.",
+                chatVerDeseos: "Bekijk de wensen",
+                chatSinDeseos: "Geen wensen ingevuld.",
+                chatVacio: "Nog geen berichten. Schrijf het eerste!",
+                chatPlaceholder: "Schrijf een bericht…",
+                chatEnviar: "Versturen",
+                chatErrEnviar: "Het bericht kon niet worden verstuurd. {detalle}",
+                chatErrCargar: "De berichten konden niet worden geladen. {detalle}",
+                chatCerrado: "🔒 De chat is op 20 december gesloten. Je kunt hem nog lezen.",
+                chatAbiertoHasta: "Open tot 20 december, 23:59 uur.",
+                chatTu: "Jij",
+                chatTuSantaEtiqueta: "🎅 Jouw Santa",
+                chatEntrasteComo: "Ingelogd als {nombre}",
+                chatSalir: "Chat verlaten",
+                chatConfirmSalir: "Om op dit apparaat terug te komen heb je je chatcode nodig. Chat verlaten?",
                 btnSorteoPrueba: "🧪 Testloting starten",
                 estadoCorreosOk: "✅ E-mailadressen geregistreerd: {n} van {total}",
                 estadoCorreosFaltan: "⚠️ E-mailadressen geregistreerd: {n} van {total}. Ontbreken: {nombres}",
@@ -1146,6 +1396,7 @@
             actualizarCuenta();
             actualizarWhatsApp();
             pintarProgreso();
+            pintarChat();
             if (usuarioValidado) actualizarPlazoDeseo();
             if (!$("panelOrganizador").classList.contains("hidden")) mostrarPanelOrganizador();
         }
@@ -2112,6 +2363,18 @@
             if (e.key === "Enter") gestionarPIN();
         });
         $("btnSalir").addEventListener("click", cerrarSesion);
+        $("btnChat").addEventListener("click", () => (panelChatAbierto() ? cerrarChat() : abrirChat()));
+        $("btnChatCerrar").addEventListener("click", cerrarChat);
+        $("btnChatEntrar").addEventListener("click", entrarConCodigo);
+        $("chatCodigo").addEventListener("keydown", (e) => { if (e.key === "Enter") entrarConCodigo(); });
+        $("chatForm").addEventListener("submit", enviarMensaje);
+        $("chatTexto").addEventListener("input", ajustarAlturaTexto);
+        $("chatTexto").addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatForm").requestSubmit(); }   // Shift+Enter = nueva línea
+        });
+        $("btnChatSalir").addEventListener("click", salirChat);
+        document.querySelectorAll(".tab-chat").forEach(tab => tab.addEventListener("click", () => cambiarSala(tab.dataset.sala)));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panelChatAbierto()) cerrarChat(); });
         $("btnActualizarEstado").addEventListener("click", cargarEstadoPanel);
         window.addEventListener("beforeunload", (e) => {
             if (!hayCambios && correosPendientes.length === 0) return;   // correos enviándose o fallidos
@@ -2209,6 +2472,297 @@
         temporizadorCuenta = setInterval(actualizarCuenta, 1000);
         $("txtPresupuesto").innerText = PRESUPUESTO;
 
+        // 12. CHAT SECRETO (botón 💬 abajo a la derecha)
+        //     Cada persona entra con un inicio de sesión ANÓNIMO de Firebase + su código de chat personal
+        //     (los códigos y quién le regala a quién están solo en las reglas de Firebase, nunca en este archivo).
+        //     chats/{receptor}/mensajes: el chat se guarda a nombre de quien RECIBE; su Santa escribe como "santa".
+        const FIN_CHAT = new Date("2026-12-20T23:59:59-05:00");   // debe coincidir con firestore.rules (1797829199000)
+        const chatCerrado = () => Date.now() > FIN_CHAT.getTime();
+        const MAX_MENSAJE = 500;
+
+        let chatYo = "";            // quién entró (Firebase verificó su código)
+        let chatAmigo = "";         // a quién le regala chatYo (el único chat ajeno que Firebase le deja leer)
+        let chatSala = "santa";     // pestaña abierta: "santa" = con mi amigo secreto, "amigo" = con mi Santa
+        let chatIniciado = false;
+        const chatMensajes = { santa: [], amigo: [] };
+        let chatDesuscribir = [];
+
+        const panelChatAbierto = () => !$("panelChat").classList.contains("hidden");
+
+        // "Visto" por sala, en este celular, para contar los mensajes nuevos
+        const claveVisto = (sala) => `chatVisto_${chatYo}_${sala}`;
+        function leerVisto(sala) {
+            try { return Number(localStorage.getItem(claveVisto(sala))) || 0; } catch (e) { return 0; }
+        }
+        function guardarVisto(sala) {
+            try { localStorage.setItem(claveVisto(sala), String(Date.now())); } catch (e) { /* sin almacenamiento */ }
+        }
+        // En la sala "santa" escribo yo como santa; en la sala "amigo" escribo yo como amigo
+        const esMio = (sala, m) => (sala === "santa" ? m.de === "santa" : m.de === "amigo");
+        const noLeidos = (sala) => chatMensajes[sala].filter(m => !esMio(sala, m) && m.fecha > leerVisto(sala)).length;
+
+        function iniciarChat() {
+            for (const nombre of PARTICIPANTES) $("chatNombre").add(new Option(nombre, nombre));
+            // Al abrir la página: si este celular ya entró al chat antes, Firebase recuerda la sesión anónima
+            onAuthStateChanged(auth, async (usuario) => {
+                if (chatIniciado) return;
+                chatIniciado = true;
+                if (!usuario) { mostrarLoginChat(); return; }
+                try {
+                    const miembro = await getDoc(doc(db, "miembros", usuario.uid));
+                    if (miembro.exists()) await entrarChat(miembro.data().nombre);
+                    else mostrarLoginChat();
+                } catch (error) {
+                    console.error("Error de Firestore (chat):", error);
+                    mostrarLoginChat();
+                }
+            });
+        }
+
+        function mostrarLoginChat() {
+            chatYo = "";
+            chatAmigo = "";
+            $("chatSala").classList.add("hidden");
+            $("chatLogin").classList.remove("hidden");
+            if (usuarioValidado && !$("chatNombre").value) $("chatNombre").value = usuarioValidado;
+            pintarChat();
+        }
+
+        // El código se puede escribir con o sin guion y en minúsculas: "abc123" → "ABC-123"
+        function normalizarCodigo(texto) {
+            const limpio = texto.toUpperCase().replace(/[^A-Z0-9]/g, "");
+            return limpio.length === 6 ? limpio.slice(0, 3) + "-" + limpio.slice(3) : limpio;
+        }
+
+        async function entrarConCodigo() {
+            const nombre = $("chatNombre").value;
+            const codigo = normalizarCodigo($("chatCodigo").value);
+            if (!nombre) { mostrarEstado("selNombre", "error", "msjChat"); return; }
+            if (codigo.length !== 7) { mostrarEstado("chatErrCodigo", "error", "msjChat"); return; }
+
+            const btn = $("btnChatEntrar");
+            btn.disabled = true;
+            mostrarEstado("chatEntrando", "success", "msjChat");
+            try {
+                if (!auth.currentUser) await signInAnonymously(auth);
+                // Las reglas solo aceptan este documento si el código corresponde a ese nombre
+                await setDoc(doc(db, "miembros", auth.currentUser.uid), { nombre, codigo, creado: serverTimestamp() });
+                $("chatCodigo").value = "";
+                $("msjChat").className = "hidden";
+                await entrarChat(nombre);
+            } catch (error) {
+                console.error("Error al entrar al chat:", error);
+                if (error && error.code === "permission-denied") {
+                    mostrarEstado("chatErrCodigo", "error", "msjChat");
+                } else if (error && /auth\/(admin-restricted-operation|operation-not-allowed|configuration-not-found)/.test(error.code || "")) {
+                    mostrarEstado("chatErrAnonimo", "error", "msjChat");
+                } else {
+                    mostrarEstado("chatErrEntrar", "error", "msjChat", { detalle: () => explicarErrorFirebase(error) });
+                }
+            }
+            btn.disabled = false;
+        }
+
+        async function entrarChat(nombre) {
+            chatYo = nombre;
+            $("chatLogin").classList.add("hidden");
+            $("chatSala").classList.remove("hidden");
+            mostrarEstado("chatBuscando", "success", "msjChatSala");
+            chatAmigo = await descubrirAmigo();
+            if (chatAmigo) {
+                $("msjChatSala").className = "hidden";
+                escucharSala("santa", chatAmigo);
+                cargarDeseosAmigo();
+            } else {
+                mostrarEstado("chatSinAmigo", "error", "msjChatSala");
+            }
+            escucharSala("amigo", chatYo);
+            pintarChat();
+        }
+
+        // Firebase solo deja leer el chat propio y el de tu amigo secreto: probando, se encuentra cuál es
+        async function descubrirAmigo() {
+            const clave = `chatAmigo_${auth.currentUser.uid}`;
+            try {
+                const guardado = localStorage.getItem(clave);
+                if (guardado && PARTICIPANTES.includes(guardado)) return guardado;
+            } catch (e) { /* sin almacenamiento */ }
+            for (const nombre of PARTICIPANTES) {
+                if (nombre === chatYo) continue;
+                try {
+                    await getDocs(query(collection(db, "chats", nombre, "mensajes"), limit(1)));
+                    try { localStorage.setItem(clave, nombre); } catch (e) { /* sin almacenamiento */ }
+                    return nombre;
+                } catch (e) { /* no es su chat: Firebase no lo deja leer */ }
+            }
+            return "";
+        }
+
+        // Mensajes en vivo de una sala
+        function escucharSala(sala, receptor) {
+            const consulta = query(collection(db, "chats", receptor, "mensajes"), orderBy("fecha"));
+            chatDesuscribir.push(onSnapshot(consulta, (resultado) => {
+                chatMensajes[sala] = resultado.docs.map(d => {
+                    const datos = d.data({ serverTimestamps: "estimate" });
+                    return { de: datos.de, texto: String(datos.texto || ""), fecha: datos.fecha ? datos.fecha.toMillis() : Date.now() };
+                });
+                if (panelChatAbierto() && chatSala === sala) guardarVisto(sala);
+                pintarChat();
+            }, (error) => {
+                console.error("Error de Firestore (chat):", error);
+                mostrarEstado("chatErrCargar", "error", "msjChatSala", { detalle: () => explicarErrorFirebase(error) });
+            }));
+        }
+
+        // Lista de deseos del amigo secreto, para preguntarle sobre ella
+        async function cargarDeseosAmigo() {
+            const lista = $("chatDeseosLista");
+            lista.innerHTML = "";
+            try {
+                const d = await getDoc(doc(db, "deseos", chatAmigo));
+                const { opciones: ops } = leerDatosDeseo(d.exists() ? d.data() : null);
+                const validas = ops.filter(o => o.texto.trim());
+                if (!validas.length) {
+                    const li = document.createElement("li");
+                    li.textContent = t("chatSinDeseos");
+                    lista.append(li);
+                }
+                validas.forEach(o => {
+                    const li = document.createElement("li");
+                    li.textContent = o.texto + (o.precio !== null ? ` — ${pesos(o.precio)}` : "");
+                    if (o.link && linkValido(o.link)) {
+                        const a = document.createElement("a");
+                        a.href = o.link;
+                        a.target = "_blank";
+                        a.rel = "noopener noreferrer";
+                        a.textContent = " 🔗";
+                        li.append(a);
+                    }
+                    lista.append(li);
+                });
+            } catch (error) {
+                console.error("Error de Firestore (deseos del amigo):", error);
+            }
+        }
+
+        function pintarChat() {
+            const total = chatYo ? noLeidos("santa") + noLeidos("amigo") : 0;
+            const globo = $("chatBadge");
+            globo.textContent = total > 9 ? "9+" : String(total);
+            globo.classList.toggle("hidden", total === 0 || panelChatAbierto());
+            if (!chatYo) return;
+
+            document.querySelectorAll(".tab-chat").forEach(tab => {
+                const sala = tab.dataset.sala;
+                tab.setAttribute("aria-selected", String(sala === chatSala));
+                const n = sala === chatSala ? 0 : noLeidos(sala);
+                const marca = tab.querySelector(".chat-badge");
+                marca.textContent = String(n);
+                marca.classList.toggle("hidden", n === 0);
+            });
+
+            const conAmigo = chatSala === "santa";
+            $("chatInfo").innerText = conAmigo
+                ? (chatAmigo ? t("chatLeRegalas", { amigo: chatAmigo }) : "")
+                : t("chatTuSanta");
+            $("chatDeseos").classList.toggle("hidden", !conAmigo || !chatAmigo);
+
+            const lista = $("chatMensajes");
+            lista.innerHTML = "";
+            const mensajes = chatMensajes[chatSala];
+            if (!mensajes.length) {
+                const vacio = document.createElement("p");
+                vacio.className = "chat-vacio";
+                vacio.textContent = t("chatVacio");
+                lista.append(vacio);
+            }
+            const hora = new Intl.DateTimeFormat(idioma === "es" ? "es-CO" : idioma,
+                { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+            mensajes.forEach(m => {
+                const mio = esMio(chatSala, m);
+                const burbuja = document.createElement("div");
+                burbuja.className = "burbuja " + (mio ? "mia" : "otra");
+                const quien = document.createElement("small");
+                quien.textContent = mio ? t("chatTu") : (conAmigo ? chatAmigo : t("chatTuSantaEtiqueta"));
+                const texto = document.createElement("p");
+                texto.textContent = m.texto;   // textContent: lo que escriben nunca se interpreta como código
+                const cuando = document.createElement("time");
+                cuando.textContent = hora.format(m.fecha);
+                burbuja.append(quien, texto, cuando);
+                lista.append(burbuja);
+            });
+            lista.scrollTop = lista.scrollHeight;
+
+            const cerrado = chatCerrado();
+            $("chatTexto").disabled = cerrado || (conAmigo && !chatAmigo);
+            $("btnChatEnviar").disabled = $("chatTexto").disabled;
+            $("chatNotaPlazo").innerText = t(cerrado ? "chatCerrado" : "chatAbiertoHasta");
+            $("chatQuien").innerText = t("chatEntrasteComo", { nombre: chatYo });
+        }
+
+        function abrirChat() {
+            $("panelChat").classList.remove("hidden");
+            document.body.classList.add("chat-abierto");
+            if (chatYo) guardarVisto(chatSala);
+            pintarChat();
+            (chatYo ? $("chatTexto") : $("chatNombre")).focus();
+        }
+
+        function cerrarChat() {
+            $("panelChat").classList.add("hidden");
+            document.body.classList.remove("chat-abierto");
+            pintarChat();
+            $("btnChat").focus();
+        }
+
+        function cambiarSala(sala) {
+            chatSala = sala;
+            guardarVisto(sala);
+            pintarChat();
+        }
+
+        async function enviarMensaje(e) {
+            e.preventDefault();
+            const texto = $("chatTexto").value.trim();
+            const receptor = chatSala === "santa" ? chatAmigo : chatYo;
+            if (!texto || !receptor) return;
+            if (chatCerrado()) { pintarChat(); return; }
+            const btn = $("btnChatEnviar");
+            btn.disabled = true;
+            try {
+                await addDoc(collection(db, "chats", receptor, "mensajes"), {
+                    de: chatSala === "santa" ? "santa" : "amigo",
+                    texto: texto.slice(0, MAX_MENSAJE),
+                    fecha: serverTimestamp()
+                });
+                $("chatTexto").value = "";
+                ajustarAlturaTexto();
+                $("msjChatSala").className = "hidden";
+            } catch (error) {
+                console.error("Error de Firestore (enviar):", error);
+                mostrarEstado("chatErrEnviar", "error", "msjChatSala", { detalle: () => explicarErrorFirebase(error) });
+            }
+            btn.disabled = false;
+            $("chatTexto").focus();
+        }
+
+        // La caja de texto crece al escribir varias líneas
+        function ajustarAlturaTexto() {
+            const caja = $("chatTexto");
+            caja.style.height = "auto";
+            caja.style.height = Math.min(caja.scrollHeight, 120) + "px";
+        }
+
+        async function salirChat() {
+            if (!confirm(t("chatConfirmSalir"))) return;
+            chatDesuscribir.forEach(fn => fn());
+            chatDesuscribir = [];
+            chatMensajes.santa = [];
+            chatMensajes.amigo = [];
+            try { await signOut(auth); } catch (e) { console.error("Error al salir del chat:", e); }
+            mostrarLoginChat();
+        }
+
         // 10b. CELEBRACIÓN: lluvia corta de estrellas (se omite si el teléfono pide "reducir movimiento")
         function celebrar() {
             if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2237,6 +2791,7 @@
         if (recordado) entrar(recordado);
         revisarSorteoRealizado();
         setInterval(revisarSorteoRealizado, 60000);
+        iniciarChat();
     </script>
 </body>
 </html>
