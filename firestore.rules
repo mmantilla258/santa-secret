@@ -128,6 +128,19 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // chats/{receptor}/estado/{lado} = { leidoHasta } — "leído hasta" de cada lado (chulitos azules).
+    // Cada lado solo puede marcar el suyo; los dos pueden leer los dos.
+    match /chats/{receptor}/estado/{lado} {
+      allow read: if esMiembro()
+        && (yo() == receptor || amigoDe()[yo()] == receptor);
+      allow create, update: if esMiembro()
+        && request.resource.data.keys().hasOnly(['leidoHasta'])
+        && request.resource.data.leidoHasta == request.time
+        && ((lado == 'amigo' && yo() == receptor)
+            || (lado == 'santa' && amigoDe()[yo()] == receptor));
+      allow delete: if false;
+    }
+
     // config/sorteo = { realizado: true, fecha } — lo escribe la página al hacer el sorteo REAL,
     // y solo se permite desde la fecha del sorteo (antes de eso, los sorteos son de prueba y no guardan nada)
     match /config/{docId} {

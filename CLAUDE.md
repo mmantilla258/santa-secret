@@ -130,6 +130,10 @@ Siempre manejar el error de `emailjs.send` y mostrarlo en pantalla; nunca mostra
    - Mensajes en `chats/{receptor}/mensajes` = `{ de: "santa" | "amigo", texto, fecha }`: el chat va a nombre de quien
      RECIBE y nunca guarda el nombre del Santa. Las reglas solo dejan leer/escribir al que regala y al que recibe.
    - La página descubre "a quién le regalo" probando qué chat ajeno deja leer Firebase (`descubrirAmigo`).
+   - **Chulitos:** `chats/{receptor}/estado/{santa|amigo}` = `{ leidoHasta }`. En mis mensajes: 🕓 enviándose,
+     ✓✓ gris llegó, ✓✓ azul la otra persona abrió esa conversación después. Cada lado solo marca el suyo.
+   - **Avisos con la página abierta:** "(2) Secret Santa 2026" en la pestaña y notificación del navegador si la
+     persona la activa (🔔). Con la página cerrada no hay avisos desde la página.
    - **Los códigos y las parejas reales viven solo en `privado/`** (ignorado por Git): `privado/firestore.rules` es la
      versión que se publica en Firebase y `privado/codigos-chat.txt` la lista para repartir por WhatsApp.
      El `firestore.rules` del repositorio los tiene tapados (`CODIGO_PRIVADO` / `PRIVADO`). Nunca subir `privado/`.

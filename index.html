@@ -447,6 +447,9 @@
         .chat-form { display: flex; align-items: flex-end; gap: 8px; margin-top: 8px; }
         .chat-form textarea { flex: 1; min-height: 46px; max-height: 120px; resize: none; padding: 12px; }
         .chat-form button { width: auto; margin: 0; padding: 12px 16px; }
+        .vistos { margin-left: 3px; letter-spacing: -3px; font-weight: 700; color: rgba(255, 255, 255, 0.6); }
+        .vistos.leido { color: #7fd3ff; text-shadow: 0 0 6px rgba(127, 211, 255, 0.5); }   /* azul de "leído" */
+        #btnAvisos { margin: 4px auto 0; font-size: 12.5px; }
         .chat-pie { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--suave); }
         .chat-pie .link { display: inline; margin: 0; padding: 2px; font-size: 12px; }
         .chat-como { margin: 16px 0 4px; font-size: 15px; font-weight: 600; color: var(--oro-claro); }
@@ -904,6 +907,7 @@
                 <button id="btnChatEnviar" type="submit" data-i18n="chatEnviar">Enviar</button>
             </form>
             <p id="chatNotaPlazo" class="nota"></p>
+            <button id="btnAvisos" class="link hidden" type="button"></button>
             <p class="chat-pie"><span id="chatQuien"></span> · <button id="btnChatSalir" class="link" type="button" data-i18n="chatSalir">Salir del chat</button></p>
         </div>
     </section>
@@ -1028,6 +1032,14 @@
                 chatErrCargar: "No se pudieron cargar los mensajes. {detalle}",
                 chatCerrado: "🔒 El chat cerró el 20 de diciembre. Ya solo puedes leerlo.",
                 chatAbiertoHasta: "Abierto hasta el 20 de diciembre, 11:59 p. m.",
+                chatEnviando: "Enviando",
+                chatEntregado: "Llegó",
+                chatLeido: "Leído",
+                chatAvisos: "🔔 Activar avisos en este navegador",
+                chatAvisosActivos: "🔔 Avisos activados en este navegador",
+                notifDeSanta: "🎅 Tu Santa secreto te escribió",
+                notifDeAmigo: "🎁 Tu amigo secreto te respondió",
+                notifCuerpo: "Abre el chat secreto para leerlo.",
                 chatTu: "Tú",
                 chatTuSantaEtiqueta: "🎅 Tu Santa",
                 chatEntrasteComo: "Entraste como {nombre}",
@@ -1172,6 +1184,14 @@
                 chatErrCargar: "The messages couldn't be loaded. {detalle}",
                 chatCerrado: "🔒 The chat closed on December 20. You can still read it.",
                 chatAbiertoHasta: "Open until December 20, 11:59 p.m.",
+                chatEnviando: "Sending",
+                chatEntregado: "Delivered",
+                chatLeido: "Read",
+                chatAvisos: "🔔 Turn on alerts in this browser",
+                chatAvisosActivos: "🔔 Alerts are on in this browser",
+                notifDeSanta: "🎅 Your Secret Santa wrote to you",
+                notifDeAmigo: "🎁 Your match replied",
+                notifCuerpo: "Open the secret chat to read it.",
                 chatTu: "You",
                 chatTuSantaEtiqueta: "🎅 Your Santa",
                 chatEntrasteComo: "Signed in as {nombre}",
@@ -1316,6 +1336,14 @@
                 chatErrCargar: "De berichten konden niet worden geladen. {detalle}",
                 chatCerrado: "🔒 De chat is op 20 december gesloten. Je kunt hem nog lezen.",
                 chatAbiertoHasta: "Open tot 20 december, 23:59 uur.",
+                chatEnviando: "Wordt verstuurd",
+                chatEntregado: "Afgeleverd",
+                chatLeido: "Gelezen",
+                chatAvisos: "🔔 Meldingen aanzetten in deze browser",
+                chatAvisosActivos: "🔔 Meldingen staan aan in deze browser",
+                notifDeSanta: "🎅 Je Secret Santa heeft je geschreven",
+                notifDeAmigo: "🎁 Je lootje heeft geantwoord",
+                notifCuerpo: "Open de geheime chat om het te lezen.",
                 chatTu: "Jij",
                 chatTuSantaEtiqueta: "🎅 Jouw Santa",
                 chatEntrasteComo: "Ingelogd als {nombre}",
@@ -2392,6 +2420,12 @@
         });
         $("btnChatSalir").addEventListener("click", salirChat);
         $("btnIrSesion").addEventListener("click", irAIniciarSesion);
+        $("btnAvisos").addEventListener("click", () => {
+            Notification.requestPermission().then(pintarChat).catch(() => pintarChat());
+        });
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible" && chatYo && panelChatAbierto()) guardarVisto(chatSala);
+        });
         document.querySelectorAll(".tab-chat").forEach(tab => tab.addEventListener("click", () => cambiarSala(tab.dataset.sala)));
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panelChatAbierto()) cerrarChat(); });
         $("btnActualizarEstado").addEventListener("click", cargarEstadoPanel);
@@ -2508,6 +2542,10 @@
         let chatDesuscribir = [];
 
         const panelChatAbierto = () => !$("panelChat").classList.contains("hidden");
+        const TITULO_PAGINA = document.title;
+        const chatLeidoOtro = { santa: 0, amigo: 0 };     // hasta cuándo leyó la otra persona (chulitos azules)
+        const chatMarcadoYo = { santa: 0, amigo: 0 };     // última vez que le dije a Firebase "ya leí"
+        const chatPrimeraCarga = { santa: true, amigo: true };
 
         // "Visto" por sala, en este celular, para contar los mensajes nuevos
         const claveVisto = (sala) => `chatVisto_${chatYo}_${sala}`;
@@ -2516,6 +2554,32 @@
         }
         function guardarVisto(sala) {
             try { localStorage.setItem(claveVisto(sala), String(Date.now())); } catch (e) { /* sin almacenamiento */ }
+            marcarLeido(sala);
+        }
+
+        // chats/{receptor}/estado/{lado} = { leidoHasta }: la otra persona ve sus mensajes en azul.
+        // Solo se escribe si hay mensajes nuevos de la otra persona y la página está a la vista.
+        function marcarLeido(sala) {
+            if (document.visibilityState !== "visible") return;
+            const receptor = sala === "santa" ? chatAmigo : chatYo;
+            if (!receptor) return;
+            const delOtro = chatMensajes[sala].filter(m => !esMio(sala, m) && !m.pendiente).map(m => m.fecha);
+            if (!delOtro.length || Math.max(...delOtro) <= chatMarcadoYo[sala]) return;
+            chatMarcadoYo[sala] = Date.now();
+            setDoc(doc(db, "chats", receptor, "estado", sala), { leidoHasta: serverTimestamp() })
+                .catch(error => {
+                    chatMarcadoYo[sala] = 0;
+                    console.error("Error de Firestore (leído):", error);
+                });
+        }
+
+        // Aviso del navegador cuando llega un mensaje y no se está mirando esa conversación
+        function avisarMensajeNuevo(sala) {
+            if (document.visibilityState === "visible" && panelChatAbierto() && chatSala === sala) return;
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            try {
+                new Notification(t(sala === "santa" ? "notifDeAmigo" : "notifDeSanta"), { body: t("notifCuerpo"), tag: "chat-" + sala });
+            } catch (e) { /* algunos celulares no permiten avisos desde la página */ }
         }
         // En la sala "santa" escribo yo como santa; en la sala "amigo" escribo yo como amigo
         const esMio = (sala, m) => (sala === "santa" ? m.de === "santa" : m.de === "amigo");
@@ -2567,6 +2631,11 @@
             chatMensajes.amigo = [];
             chatYo = "";
             chatAmigo = "";
+            for (const sala of ["santa", "amigo"]) {
+                chatLeidoOtro[sala] = 0;
+                chatMarcadoYo[sala] = 0;
+                chatPrimeraCarga[sala] = true;
+            }
         }
 
         function mostrarLoginChat() {
@@ -2661,17 +2730,32 @@
         // Mensajes en vivo de una sala
         function escucharSala(sala, receptor) {
             const consulta = query(collection(db, "chats", receptor, "mensajes"), orderBy("fecha"));
-            chatDesuscribir.push(onSnapshot(consulta, (resultado) => {
+            chatDesuscribir.push(onSnapshot(consulta, { includeMetadataChanges: true }, (resultado) => {
                 chatMensajes[sala] = resultado.docs.map(d => {
                     const datos = d.data({ serverTimestamps: "estimate" });
-                    return { de: datos.de, texto: String(datos.texto || ""), fecha: datos.fecha ? datos.fecha.toMillis() : Date.now() };
+                    return {
+                        de: datos.de,
+                        texto: String(datos.texto || ""),
+                        fecha: datos.fecha ? datos.fecha.toMillis() : Date.now(),
+                        pendiente: d.metadata.hasPendingWrites   // 🕓 hasta que Firebase lo confirma
+                    };
                 });
+                const nuevosDelOtro = resultado.docChanges().some(c => c.type === "added" && !esMio(sala, c.doc.data()));
+                if (!chatPrimeraCarga[sala] && nuevosDelOtro) avisarMensajeNuevo(sala);
+                chatPrimeraCarga[sala] = false;
                 if (panelChatAbierto() && chatSala === sala) guardarVisto(sala);
                 pintarChat();
             }, (error) => {
                 console.error("Error de Firestore (chat):", error);
                 mostrarEstado("chatErrCargar", "error", "msjChatSala", { detalle: () => explicarErrorFirebase(error) });
             }));
+            // Hasta cuándo leyó la otra persona esta conversación
+            const ladoOtro = sala === "santa" ? "amigo" : "santa";
+            chatDesuscribir.push(onSnapshot(doc(db, "chats", receptor, "estado", ladoOtro), (d) => {
+                const leido = d.exists() ? d.data().leidoHasta : null;
+                chatLeidoOtro[sala] = leido ? leido.toMillis() : 0;
+                pintarChat();
+            }, (error) => console.error("Error de Firestore (leído del otro):", error)));
         }
 
         // Lista de deseos del amigo secreto, para preguntarle sobre ella
@@ -2710,6 +2794,15 @@
             const globo = $("chatBadge");
             globo.textContent = total > 9 ? "9+" : String(total);
             globo.classList.toggle("hidden", total === 0 || panelChatAbierto());
+            document.title = total ? `(${total}) ${TITULO_PAGINA}` : TITULO_PAGINA;
+            const avisos = $("btnAvisos");
+            const puedeAvisar = !!chatYo && "Notification" in window && Notification.permission !== "denied";
+            avisos.classList.toggle("hidden", !puedeAvisar);
+            if (puedeAvisar) {
+                const activos = Notification.permission === "granted";
+                avisos.textContent = t(activos ? "chatAvisosActivos" : "chatAvisos");
+                avisos.disabled = activos;
+            }
             if (!chatYo) return;
 
             document.querySelectorAll(".tab-chat").forEach(tab => {
@@ -2748,6 +2841,16 @@
                 texto.textContent = m.texto;   // textContent: lo que escriben nunca se interpreta como código
                 const cuando = document.createElement("time");
                 cuando.textContent = hora.format(m.fecha);
+                if (mio) {
+                    // 🕓 enviándose · ✓✓ gris: llegó · ✓✓ azul: la otra persona lo leyó
+                    const leido = !m.pendiente && chatLeidoOtro[chatSala] >= m.fecha;
+                    const vistos = document.createElement("span");
+                    vistos.className = "vistos" + (leido ? " leido" : "");
+                    vistos.textContent = m.pendiente ? "🕓" : "✓✓";
+                    vistos.title = t(m.pendiente ? "chatEnviando" : (leido ? "chatLeido" : "chatEntregado"));
+                    vistos.setAttribute("aria-label", vistos.title);
+                    cuando.append(" ", vistos);
+                }
                 burbuja.append(quien, texto, cuando);
                 lista.append(burbuja);
             });
