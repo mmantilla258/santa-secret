@@ -74,6 +74,21 @@ y (por agregar) `EMAILJS_TEMPLATE_SORTEO`. El plan gratuito tiene pocas plantill
 `deseo` llega como HTML (opciones con precio/link y combos, armado por `deseoParaCorreo` con el texto escapado):
 en la plantilla debe ir con **tres llaves** `{{{deseo}}}` para que se vean los saltos de línea y los links.
 
+**Desde el 27-nov-2026 la plantilla del sorteo (`template_6p3w9ov`) se reutiliza para el aviso diario del chat**,
+con variables `to_email`, `to_name`, `enlace`. Si algún día se repitiera el sorteo, habría que restaurar su texto.
+
+## Aviso diario del chat (GitHub Actions)
+
+- `.github/workflows/avisos-chat.yml` corre `scripts/avisos_chat.py` todos los días a las **10:00 a. m. de Colombia**
+  (cron `0 15 * * *` en UTC; GitHub puede retrasarse 5–30 min) hasta el 21 de diciembre. Se puede lanzar a mano
+  (Actions → Run workflow) en modo **prueba** (un solo correo al organizador) o **real**.
+- Avisa por correo a quien tenga mensajes sin leer (según `estado/{lado}.leidoHasta`) más nuevos que su último aviso
+  (`avisos/{nombre}.ultimo`, colección sin reglas para la página). Funciona en los dos sentidos sin revelar al Santa.
+- Usa tres **Secrets** del repositorio: `FIREBASE_SERVICE_ACCOUNT` (JSON de la cuenta de servicio: acceso total,
+  nunca al repositorio), `EMAILJS_PRIVATE_KEY` y `PAREJAS_CHAT` (copia de `privado/parejas-chat.json`).
+  Requiere en EmailJS "Allow EmailJS API for non-browser applications" activado (pero NO "Use Private Key").
+- **Los registros de Actions son públicos:** el script nunca imprime nombres, correos ni parejas.
+
 Siempre manejar el error de `emailjs.send` y mostrarlo en pantalla; nunca mostrar "enviado ✅" si falló.
 
 ## Hoja de ruta (en este orden)
