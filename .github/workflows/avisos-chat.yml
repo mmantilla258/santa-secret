@@ -1,11 +1,12 @@
-# Aviso diario del chat secreto: todos los días a las 10:00 a. m. de Colombia (15:00 UTC).
-# GitHub puede retrasar las tareas programadas entre 5 y 30 minutos.
+# Aviso diario del chat secreto: programado a las 9:37 a. m. de Colombia (14:37 UTC).
+# GitHub retrasa las tareas programadas (mucho más si son "en punto"), así que con el retraso
+# habitual los correos salen cerca de las 10:00 a. m.
 # También se puede lanzar a mano: pestaña Actions > "Aviso diario del chat secreto" > Run workflow.
 name: Aviso diario del chat secreto
 
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "37 14 * * *"
   workflow_dispatch:
     inputs:
       modo:

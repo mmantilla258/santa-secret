@@ -79,8 +79,8 @@ con variables `to_email`, `to_name`, `enlace`. Si algún día se repitiera el so
 
 ## Aviso diario del chat (GitHub Actions)
 
-- `.github/workflows/avisos-chat.yml` corre `scripts/avisos_chat.py` todos los días a las **10:00 a. m. de Colombia**
-  (cron `0 15 * * *` en UTC; GitHub puede retrasarse 5–30 min) hasta el 21 de diciembre. Se puede lanzar a mano
+- `.github/workflows/avisos-chat.yml` corre `scripts/avisos_chat.py` todos los días cerca de las **10:00 a. m. de Colombia**
+  (cron `37 14 * * *` = 9:37 a. m.; se evita la hora en punto porque GitHub la retrasa mucho o la salta) hasta el 21 de diciembre. Se puede lanzar a mano
   (Actions → Run workflow) en modo **prueba** (un solo correo al organizador) o **real**.
 - Avisa por correo a quien tenga mensajes sin leer (según `estado/{lado}.leidoHasta`) más nuevos que su último aviso
   (`avisos/{nombre}.ultimo`, colección sin reglas para la página). Funciona en los dos sentidos sin revelar al Santa.
